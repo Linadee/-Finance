@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+      <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Symbol</th>
+            <th> Price </th>
+            <th>Number of Shares</th>
+            <th>Transaction Time</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.symbol }}</td>
+            <td>{{ t.share_price | usd }}</td>
+            <td class="{{ 'text-success' if t.shares > 0 else 'text-danger' }}">{{ t.shares }}</td>
+            <td>{{ t.transaction_time }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+{% endblock %}
